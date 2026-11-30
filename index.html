@@ -11,91 +11,125 @@
 :root{--pink:#D82E5A;--orange:#E68934;--purple:#7B5F93;--teal:#6EAFBD}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#0e0918;color:#fff;font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden;line-height:1.85}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+body{background:radial-gradient(ellipse at 75% 0%,#2a1745 0,#0e0918 55%) fixed,#0e0918;color:#fff;font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden;line-height:1.8}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:3;display:block;pointer-events:none}
 main{position:relative;z-index:1}
-nav{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:linear-gradient(#0e0918cc,#0e091800)}
-nav b{font-size:20px;font-weight:800;letter-spacing:.5px}
+nav{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:linear-gradient(#0e0918e6,#0e091800)}
+nav b{font-size:20px;font-weight:800}
 nav b i{font-style:normal;color:var(--pink)}
-nav a.cta{background:var(--pink);color:#fff;text-decoration:none;padding:8px 22px;border-radius:99px;font-weight:700;font-size:15px}
-section{min-height:115vh;display:flex;flex-direction:column;justify-content:center;padding:110px 8vw}
-.kick{font-size:14px;font-weight:700;letter-spacing:2px;color:var(--teal);margin-bottom:10px}
-.card{max-width:480px;background:#160f26b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff1a;border-radius:24px;padding:38px 40px}
-.hero .card{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;max-width:640px}
-h1{font-size:clamp(42px,8vw,92px);line-height:1.2;font-weight:900}
-h1 span{background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(30px,4.5vw,48px);font-weight:800;margin-bottom:14px;line-height:1.4}
-h2 em{font-style:normal;color:var(--orange)}
-p{font-size:clamp(16px,2vw,19px);color:#ded6ec}
-.tag{margin-top:22px;max-width:520px}
-.hint{margin-top:44px;font-size:14px;color:#a89cc0}
-.steps{display:grid;gap:18px;margin-top:16px;counter-reset:s}
-.steps div{counter-increment:s;display:flex;gap:16px;align-items:baseline}
-.steps div::before{content:counter(s);font-weight:900;font-size:26px;color:var(--teal);min-width:30px}
-.steps b{font-weight:800}
-.right{align-items:flex-end}
-.left{align-items:flex-start}
-[dir=rtl] .right{align-items:flex-start}
-[dir=rtl] .left{align-items:flex-end}
-.end{align-items:center;text-align:center}
-.end .card{max-width:560px}
-.btn{display:inline-block;margin-top:24px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;padding:15px 38px;border-radius:99px;font-size:18px}
+nav a.cta{background:var(--pink);color:#fff;text-decoration:none;padding:8px 22px;border-radius:99px;font-weight:700;font-size:15px;box-shadow:0 3px 0 #8f1f3e}
+section{padding:120px 7vw 70px;perspective:1000px;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:14px;font-weight:700;letter-spacing:2px;color:var(--teal);margin-bottom:6px}
+/* ---------- 3D extruded text: stacked layers in real 3D space ---------- */
+.t3d{position:relative;display:block;transform-style:preserve-3d;will-change:transform;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.t3d .f{position:relative;display:block}
+.t3d .l{position:absolute;inset:0;display:block;pointer-events:none;user-select:none}
+.t3d .l *{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
+h1.t3d{font-size:clamp(40px,7.2vw,88px);line-height:1.3;font-weight:900}
+h2.t3d{font-size:clamp(34px,5vw,58px);line-height:1.4;font-weight:900;margin-bottom:10px}
+h3.t3d{font-size:30px;font-weight:900;line-height:1.4}
+.num.t3d{font-size:64px;font-weight:900;line-height:1.1;color:var(--teal);width:fit-content}
+.g1{background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gt{color:#fff}
+em{font-style:normal}
+p{font-size:clamp(16px,2vw,18px);color:#d9d0ea}
+.tag{margin-top:26px;max-width:520px}
+.hint{margin-top:34px;font-size:14px;color:#a89cc0}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;width:100%}
+.stage{position:relative;width:100%}
+.hero .stage{height:min(60vh,520px)}
+/* cards: real tilt + depth */
+.grid{display:grid;gap:34px;margin-top:50px;perspective:1100px}
+.s3{grid-template-columns:repeat(3,1fr)}
+.s4{grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;transform-style:preserve-3d;transform:rotateX(var(--crx,0deg)) rotateY(var(--cry,0deg)) translateY(var(--rise,0px));background:linear-gradient(160deg,#241940f2,#150d27f2);border:1px solid #ffffff22;border-radius:26px;padding:26px 28px 32px;box-shadow:0 1px 0 #ffffff30 inset,0 2px 0 #0c0716,0 4px 0 #0c0716,0 6px 0 #0c0716,0 8px 0 #0c0716,0 30px 50px #0008;transition:opacity .8s,box-shadow .3s;opacity:var(--op,1);will-change:transform}
+.card .glare{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff26,#0000 55%);transform:translateZ(1px)}
+.card .z1{transform:translateZ(34px)}
+.card .z2{transform:translateZ(18px)}
+.card .stage{height:200px;margin-bottom:6px;transform:translateZ(46px)}
+.card p{margin-top:8px;transform:translateZ(10px)}
+.card h3.t3d{margin-top:4px}
+.step{padding:26px 24px 30px}
+.step b{display:block;font-size:22px;font-weight:800;margin:6px 0 2px;transform:translateZ(24px)}
+.step p{font-size:16px}
+.c1 h3{color:var(--pink)}.c2 h3{color:var(--orange)}.c3 h3{color:var(--teal)}
+/* contact */
+.end .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+.end .stage{height:min(50vh,420px)}
+.end p{max-width:440px}
+.btn{display:inline-block;margin-top:28px;background:linear-gradient(180deg,#f0436f,var(--pink));color:#fff;text-decoration:none;font-weight:800;padding:15px 38px;border-radius:99px;font-size:18px;box-shadow:0 1px 0 #ffffff55 inset,0 2px 0 #a3203f,0 4px 0 #a3203f,0 6px 0 #8f1f3e,0 8px 0 #7a1a35,0 16px 24px #0007;transition:transform .15s,box-shadow .15s;transform-style:preserve-3d}
+.btn:hover{transform:translateY(4px);box-shadow:0 1px 0 #ffffff55 inset,0 2px 0 #a3203f,0 4px 0 #8f1f3e,0 8px 14px #0007}
 .sm{margin-top:18px;font-size:15px;color:#a89cc0}
 .bar{position:fixed;top:0;inset-inline-start:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--teal));z-index:9;width:0}
-.fb{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 70% 40%,#7B5F9344,#0e0918 60%);display:none}
-.nogl .fb{display:block}
-@media(max-width:700px){section{padding:90px 6vw 14vh;justify-content:flex-end}.hero{justify-content:center}.card{padding:28px;max-width:none}.hint{display:none}}
+.rv{opacity:0;transform:translateY(40px) rotateX(-18deg);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+.nogl .stage{display:none}
+@media(max-width:860px){
+ .s3,.s4{grid-template-columns:1fr}
+ .s4{grid-template-columns:1fr 1fr;gap:16px}
+ .hero .wrap,.end .wrap{grid-template-columns:1fr}
+ .hero .stage{height:34vh;order:-1}
+ .end .stage{height:240px;order:-1}
+ section{padding:90px 6vw 50px}
+ .hero{min-height:auto;padding-top:80px}
+ .hint{display:none}
+ .step{padding:18px 16px 22px}.num.t3d{font-size:48px}.step b{font-size:19px}.step p{font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
-<div class="fb"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <nav><b>فيجن <i>تكنولوجي</i></b><a class="cta" href="#contact">تواصل معنا</a></nav>
 <main>
-<section class="hero left"><div class="card">
-<h1>نحوّل الفكرة إلى <span>نتائج حقيقية</span></h1>
+<section class="hero"><div class="wrap">
+<div>
+<h1 class="t3d" data-depth="18" data-step="3" data-c1="#9c2145" data-c2="#1b0b25">نحوّل الفكرة إلى <span class="g1">نتائج حقيقية</span></h1>
 <p class="tag">تسويق وتصميم ومواقع إلكترونية وتطبيقات للعلامات التجارية التي تسعى للنمو.</p>
 <p class="hint">حرّك الماوس أو اسحب لأسفل لتكتشف المزيد ↓</p>
-</div></section>
-
-<section class="right"><div class="card">
-<p class="kick">خدماتنا</p>
-<h2><em>الإبداع</em></h2>
-<p>تصاميم لمنصات التواصل الاجتماعي وهوية بصرية وفيديوهات موشن مصممة خصيصًا لكل علامة تجارية.</p>
-</div></section>
-
-<section class="left"><div class="card">
-<p class="kick">خدماتنا</p>
-<h2><em>الأداء</em></h2>
-<p>حملات ممولة على فيسبوك وإنستغرام وجوجل تركّز على المحادثات والمتابعين والمبيعات.</p>
-</div></section>
-
-<section class="right"><div class="card">
-<p class="kick">خدماتنا</p>
-<h2><em>التكنولوجيا</em></h2>
-<p>مواقع إلكترونية ومتاجر إلكترونية وتطبيقات تحوّل الزوار إلى عملاء.</p>
-</div></section>
-
-<section class="left"><div class="card">
-<p class="kick">طريقة شغلنا</p>
-<h2>من الفكرة الأولى <em>إلى نتائج</em></h2>
-<div class="steps">
-<div><span><b>نفهم</b> طبيعة النشاط التجاري وجمهوره.</span></div>
-<div><span><b>نبتكر</b> هوية بصرية واضحة ومحتوى يتميّز عن غيره.</span></div>
-<div><span><b>نطلق</b> الحملات والمنتجات الرقمية.</span></div>
-<div><span><b>نحسّن</b> الأداء بالاعتماد على بيانات الحملات الحقيقية.</span></div>
 </div>
+<div class="stage" data-obj="V"></div>
 </div></section>
 
-<section class="end" id="contact"><div class="card">
-<h2>جاهز <em>تكبّر</em> علامتك؟</h2>
+<section><div class="wrap">
+<p class="kick">خدماتنا</p>
+<h2 class="t3d" data-depth="12" data-step="2.4" data-c1="#7a5a14" data-c2="#1b0b25"><em class="gt">ماذا نقدّم لك</em></h2>
+<div class="grid s3">
+<article class="card c1 rv"><div class="glare"></div><div class="stage" data-obj="palette"></div>
+<h3 class="t3d" data-depth="10" data-step="2" data-c1="#8f1f3e" data-c2="#2a0d18">الإبداع</h3>
+<p>تصاميم لمنصات التواصل الاجتماعي وهوية بصرية وفيديوهات موشن مصممة خصيصًا لكل علامة تجارية.</p></article>
+<article class="card c2 rv"><div class="glare"></div><div class="stage" data-obj="chart"></div>
+<h3 class="t3d" data-depth="10" data-step="2" data-c1="#9a5a1e" data-c2="#2a1a0d">الأداء</h3>
+<p>حملات ممولة على فيسبوك وإنستغرام وجوجل تركّز على المحادثات والمتابعين والمبيعات.</p></article>
+<article class="card c3 rv"><div class="glare"></div><div class="stage" data-obj="tech"></div>
+<h3 class="t3d" data-depth="10" data-step="2" data-c1="#3f7380" data-c2="#0d1f26">التكنولوجيا</h3>
+<p>مواقع إلكترونية ومتاجر إلكترونية وتطبيقات تحوّل الزوار إلى عملاء.</p></article>
+</div></div></section>
+
+<section><div class="wrap">
+<p class="kick">طريقة شغلنا</p>
+<h2 class="t3d" data-depth="12" data-step="2.4" data-c1="#9c2145" data-c2="#1b0b25">من الفكرة الأولى <span class="g1">إلى نتائج</span></h2>
+<div class="grid s4">
+<article class="card step rv"><div class="glare"></div><div class="num t3d" data-depth="10" data-step="2" data-c1="#3f7380" data-c2="#0d1f26">1</div><b>نفهم</b><p>طبيعة النشاط التجاري وجمهوره.</p></article>
+<article class="card step rv"><div class="glare"></div><div class="num t3d" data-depth="10" data-step="2" data-c1="#3f7380" data-c2="#0d1f26">2</div><b>نبتكر</b><p>هوية بصرية واضحة ومحتوى يتميّز عن غيره.</p></article>
+<article class="card step rv"><div class="glare"></div><div class="num t3d" data-depth="10" data-step="2" data-c1="#3f7380" data-c2="#0d1f26">3</div><b>نطلق</b><p>الحملات والمنتجات الرقمية.</p></article>
+<article class="card step rv"><div class="glare"></div><div class="num t3d" data-depth="10" data-step="2" data-c1="#3f7380" data-c2="#0d1f26">4</div><b>نحسّن</b><p>الأداء بالاعتماد على بيانات الحملات الحقيقية.</p></article>
+</div></div></section>
+
+<section class="end" id="contact"><div class="wrap">
+<div class="stage" data-obj="envelope"></div>
+<div>
+<h2 class="t3d" data-depth="14" data-step="2.6" data-c1="#9c2145" data-c2="#1b0b25">جاهز <span class="g1">تكبّر</span> علامتك؟</h2>
 <p>كلمنا على واتساب وخلّينا نبدأ.</p>
 <a class="btn" href="https://wa.me/201558605449" target="_blank" rel="noopener">واتساب: 0155 860 5449</a>
 <p class="sm">visiontechnology.org</p>
+</div>
 </div></section>
 </main>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>
