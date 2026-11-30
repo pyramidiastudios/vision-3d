@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيجن تكنولوجي | تجربة ثلاثية الأبعاد</title>
+<link rel="icon" href="data:,"><meta name="description" content="فيجن تكنولوجي: تسويق وتصميم ومواقع إلكترونية وتطبيقات للعلامات التجارية التي تسعى للنمو.">
+<style>
+@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(cairo-arabic-0.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(cairo-latin-1.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--pink:#D82E5A;--orange:#E68934;--purple:#7B5F93;--teal:#6EAFBD;--ink:#1e1230}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#120a1f;color:#fff;font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden;line-height:1.7}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative;z-index:1}
+nav{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(#120a1fcc,#120a1f00)}
+nav b{font-size:20px;font-weight:800;letter-spacing:.5px}
+nav b i{font-style:normal;color:var(--pink)}
+nav a.cta{background:var(--pink);color:#fff;text-decoration:none;padding:8px 20px;border-radius:99px;font-weight:700;font-size:15px}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 7vw}
+.card{max-width:520px;background:#1e123099;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff22;border-radius:22px;padding:30px 32px}
+.hero .card{background:none;border:0;backdrop-filter:none;padding:0;max-width:640px}
+h1{font-size:clamp(40px,8vw,88px);line-height:1.15;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,4.5vw,46px);font-weight:800;margin-bottom:12px}
+h2 em{font-style:normal;color:var(--orange)}
+p{font-size:clamp(16px,2vw,19px);color:#e9e3f2}
+.tag{margin-top:18px;max-width:520px}
+.hint{margin-top:30px;font-size:14px;color:#b9aecb}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.chip{padding:6px 16px;border-radius:99px;border:1px solid #ffffff44;font-size:15px}
+.steps{display:grid;gap:12px;margin-top:10px;counter-reset:s}
+.steps div{counter-increment:s;display:flex;gap:14px;align-items:baseline}
+.steps div::before{content:counter(s);font-weight:900;font-size:26px;color:var(--teal);min-width:30px}
+.steps b{font-weight:800}
+.right{align-items:flex-end}
+.left{align-items:flex-start}
+[dir=rtl] .right{align-items:flex-start}
+[dir=rtl] .left{align-items:flex-end}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.stats strong{display:block;font-size:clamp(30px,5vw,44px);font-weight:900;color:var(--teal);line-height:1.2}
+.stats small{font-size:14px;color:#cfc6dd}
+.end .card{text-align:center;max-width:620px;margin:0 auto}
+.btn{display:inline-block;margin-top:18px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;padding:14px 34px;border-radius:99px;font-size:18px}
+.sm{margin-top:14px;font-size:15px;color:#b9aecb}
+.bar{position:fixed;top:0;inset-inline-start:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--teal));z-index:9;width:0}
+.fb{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 70% 40%,#7B5F9355,#120a1f 60%);display:none}
+.nogl .fb{display:block}
+@media(max-width:700px){section{padding:80px 5vw;justify-content:flex-end;padding-bottom:12vh}.card{padding:22px;max-width:none}.hero{justify-content:center}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="fb"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><b>فيجن <i>تكنولوجي</i></b><a class="cta" href="#contact">تواصل معنا</a></nav>
+<main>
+<section class="hero left"><div class="card">
+<h1>نحوّل الفكرة إلى <span>نتائج حقيقية</span></h1>
+<p class="tag">تسويق وتصميم ومواقع إلكترونية وتطبيقات للعلامات التجارية التي تسعى للنمو.</p>
+<p class="hint">حرّك الماوس أو اسحب لأسفل لتكتشف المزيد ↓</p>
+</div></section>
+
+<section class="right"><div class="card">
+<h2><em>الإبداع</em></h2>
+<p>تصاميم لمنصات التواصل الاجتماعي وهوية بصرية وفيديوهات موشن مصممة خصيصًا لكل علامة تجارية.</p>
+<div class="row"><span class="chip">هوية بصرية</span><span class="chip">موشن</span><span class="chip">سوشيال ميديا</span></div>
+</div></section>
+
+<section class="left"><div class="card">
+<h2><em>الأداء</em></h2>
+<p>حملات ممولة على فيسبوك وإنستغرام وجوجل تركّز على المحادثات والمتابعين والمبيعات.</p>
+<div class="row"><span class="chip">فيسبوك</span><span class="chip">إنستغرام</span><span class="chip">جوجل</span></div>
+</div></section>
+
+<section class="right"><div class="card">
+<h2><em>التكنولوجيا</em></h2>
+<p>مواقع إلكترونية ومتاجر إلكترونية وتطبيقات تحوّل الزوار إلى عملاء.</p>
+<div class="row"><span class="chip">مواقع</span><span class="chip">متاجر</span><span class="chip">تطبيقات</span></div>
+</div></section>
+
+<section class="left"><div class="card">
+<h2>من الفكرة الأولى <em>إلى نتائج</em></h2>
+<div class="steps">
+<div><span><b>نفهم</b> طبيعة النشاط التجاري وجمهوره.</span></div>
+<div><span><b>نبتكر</b> هوية بصرية واضحة ومحتوى يتميّز عن غيره.</span></div>
+<div><span><b>نطلق</b> الحملات والمنتجات الرقمية.</span></div>
+<div><span><b>نحسّن</b> الأداء بالاعتماد على بيانات الحملات الحقيقية.</span></div>
+</div>
+</div></section>
+
+<section class="end" id="contact"><div class="card">
+<h2>جاهز <em>تكبّر</em> علامتك؟</h2>
+<p>كلمنا على واتساب وخلّينا نبدأ.</p>
+<a class="btn" href="https://wa.me/201558605449" target="_blank" rel="noopener">واتساب: 0155 860 5449</a>
+<p class="sm">visiontechnology.org</p>
+</div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
